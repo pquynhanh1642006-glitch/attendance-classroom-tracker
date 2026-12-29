@@ -221,6 +221,11 @@ $message = $_GET['message'] ?? '';
         style="display: inline;"
         onsubmit="return confirm('Are you sure you want to delete this record?');"
     >
+    <input
+    type="hidden"
+    name="_csrf_token"
+    value="<?= htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8') ?>"
+>
         <input
             type="hidden"
             name="id"

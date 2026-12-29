@@ -19,15 +19,18 @@ class AttendanceRecordController extends Controller
         $records = $this->attendanceModel->getAll();
 
         $this->view('attendance_records/index', [
-            'records' => $records
-        ]);
+    'records' => $records,
+    'csrf_token' => $this->csrfToken()
+]);
     }
 
     // Hiển thị form thêm điểm danh
-    public function create()
-    {
-        $this->view('attendance_records/create');
-    }
+   public function create()
+{
+    $this->view('attendance_records/create', [
+        'csrf_token' => $this->csrfToken()
+    ]);
+}
 
     // Lưu bản ghi điểm danh
     public function store()
@@ -36,6 +39,7 @@ class AttendanceRecordController extends Controller
             http_response_code(405);
             exit('Method Not Allowed');
         }
+        $this->verifyCsrfToken();
 
         try {
             $data = $this->getFormData();
@@ -72,9 +76,10 @@ class AttendanceRecordController extends Controller
             exit('Attendance record not found.');
         }
 
-        $this->view('attendance_records/edit', [
-            'record' => $record
-        ]);
+       $this->view('attendance_records/edit', [
+    'record' => $record,
+    'csrf_token' => $this->csrfToken()
+]);
     }
 
     // Cập nhật bản ghi điểm danh
@@ -84,6 +89,7 @@ class AttendanceRecordController extends Controller
             http_response_code(405);
             exit('Method Not Allowed');
         }
+        $this->verifyCsrfToken();
 
         $id = filter_var(
             $_GET['id'] ?? null,
@@ -122,6 +128,7 @@ class AttendanceRecordController extends Controller
             http_response_code(405);
             exit('Method Not Allowed');
         }
+        $this->verifyCsrfToken();
 
         $id = filter_var(
             $_POST['id'] ?? null,
